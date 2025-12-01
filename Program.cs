@@ -1,5 +1,14 @@
+using Microsoft.EntityFrameworkCore;
+using Olteanu_Carla_Lab4.Data;
+
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseMySql(
+        builder.Configuration.GetConnectionString("DefaultConnection"),
+        new MySqlServerVersion(new Version(8, 0, 33))
+    )
+);
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
